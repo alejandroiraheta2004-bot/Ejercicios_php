@@ -49,11 +49,11 @@ if (isset($_POST['Trabajador'], $_POST['Salario'])) {
                 $afp = $salario * 0.0725;
                 $iss = $salario * 0.03;
                 $descuento_total = $afp + $iss;
-                $detalle = "AFP: $afp, ISS: $iss";
+                $detalle = "AFP: $ $afp, ISS: $ $iss";
             } else {
                 $renta = $salario * 0.10;
                 $descuento_total = $renta;
-                $detalle = "Renta: $renta";
+                $detalle = "Renta: $ $renta";
             }
         }
     } else {
@@ -61,15 +61,16 @@ if (isset($_POST['Trabajador'], $_POST['Salario'])) {
         $iss = $salario * 0.03;
         $renta = calcular_renta($salario);
         $descuento_total = $afp + $iss + $renta;
-        $detalle = "AFP: $afp, ISS: $iss, Renta: $renta";
+        $detalle = "AFP: $ $afp, ISS: $ $iss, Renta: $ $renta";
     }
+    
     $neto = $salario - $descuento_total;
     echo "<h2>Resultado</h2>";
     echo "Trabajador: $trabajador<br>";
-    echo "Salario Bruto: $salario<br>";
-    echo "Descuentos: $detalle<br>";
-    echo "Total Descuentos: $descuento_total<br>";
-    echo "Salario Neto: $neto<br>";
+    echo "Salario Bruto: $ $salario<br>";
+    echo "Descuentos:  $detalle<br>";
+    echo "Total Descuentos: $ $descuento_total<br>";
+    echo "Salario Neto: $ $neto<br>";
 }
 ?>
 <script>
